@@ -1,0 +1,15 @@
+{
+  "name": "Terragrunt Workshop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [10081],
+  "portsAttributes": {
+    "10081": {
+      "label": "Terragrunt Workshop",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start-workshop.sh"
+}

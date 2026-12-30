@@ -1,0 +1,35 @@
+apiVersion: training.educates.dev/v1beta1
+kind: Workshop
+metadata:
+  name: lab-terragrunt
+spec:
+  title: Terragrunt Units and Stacks
+  description: Inspect, plan, apply, and destroy Terragrunt configurations in a browser terminal.
+  publish:
+    image: "$(image_repository)/lab-terragrunt-files:$(workshop_version)"
+  workshop:
+    files:
+      - image:
+          url: "$(image_repository)/lab-terragrunt-files:$(workshop_version)"
+        includePaths:
+          - /workshop/**
+          - /exercises/**
+  session:
+    namespaces:
+      budget: medium
+      security:
+        token:
+          enabled: false
+    applications:
+      terminal:
+        enabled: true
+      editor:
+        enabled: true
+      console:
+        enabled: false
+      docker:
+        enabled: false
+      registry:
+        enabled: false
+      vcluster:
+        enabled: false
